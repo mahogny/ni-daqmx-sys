@@ -10,7 +10,7 @@ I'm concerned about how to do this without too much confusion.
 
 The policy is:
 
-1. Use the same version as the DAQmx version used to generate the bindings.
+1. Use the same version as the DAQmx version used to generate the bindings. For the Q releases use the Q number e.g. 2026 Q2 is 26.2.
 2. If they need other updates, use the bugfix version.
 
 Older version should be compatible if NI do not introduced breaking changes. However they do not follow a semver policy so this may be difficult to follow.
