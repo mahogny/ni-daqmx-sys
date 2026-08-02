@@ -3801,8 +3801,8 @@ pub const DAQmxWarningPALSyncAbandoned: i32 = 50551;
 pub type uInt8 = ::std::os::raw::c_uchar;
 pub type int16 = ::std::os::raw::c_short;
 pub type uInt16 = ::std::os::raw::c_ushort;
-pub type int32 = ::std::os::raw::c_long;
-pub type uInt32 = ::std::os::raw::c_ulong;
+pub type int32 = ::std::os::raw::c_int;
+pub type uInt32 = ::std::os::raw::c_uint;
 pub type float64 = f64;
 pub type int64 = ::std::os::raw::c_longlong;
 pub type uInt64 = ::std::os::raw::c_ulonglong;
@@ -3838,7 +3838,6 @@ pub type bool32 = uInt32;
 pub type TaskHandle = *mut ::std::os::raw::c_void;
 pub type CalHandle = uInt32;
 unsafe extern "C" {
-    #[doc = "/\n/***         Task Configuration/Control             ***/\n/"]
     pub fn DAQmxLoadTask(
         taskName: *const ::std::os::raw::c_char,
         taskHandle: *mut TaskHandle,
@@ -3956,7 +3955,6 @@ unsafe extern "C" {
     ) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***        Channel Configuration/Creation          ***/\n/"]
     pub fn DAQmxCreateAIVoltageChan(
         taskHandle: TaskHandle,
         physicalChannel: *const ::std::os::raw::c_char,
@@ -5133,7 +5131,6 @@ unsafe extern "C" {
     ) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***                    Timing                      ***/\n/"]
     pub fn DAQmxCfgSampClkTiming(
         taskHandle: TaskHandle,
         source: *const ::std::os::raw::c_char,
@@ -5239,7 +5236,6 @@ unsafe extern "C" {
     ) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***                  Triggering                    ***/\n/"]
     pub fn DAQmxDisableStartTrig(taskHandle: TaskHandle) -> int32;
 }
 unsafe extern "C" {
@@ -5364,7 +5360,6 @@ unsafe extern "C" {
     pub fn DAQmxResetTrigAttribute(taskHandle: TaskHandle, attribute: int32) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***                 Read Data                      ***/\n/"]
     pub fn DAQmxReadAnalogF64(
         taskHandle: TaskHandle,
         numSampsPerChan: int32,
@@ -5702,7 +5697,6 @@ unsafe extern "C" {
     ) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***                 Write Data                     ***/\n/"]
     pub fn DAQmxWriteAnalogF64(
         taskHandle: TaskHandle,
         numSampsPerChan: int32,
@@ -5923,7 +5917,6 @@ unsafe extern "C" {
     pub fn DAQmxResetWriteAttribute(taskHandle: TaskHandle, attribute: int32) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***               Events & Signals                 ***/\n/"]
     pub fn DAQmxExportSignal(
         taskHandle: TaskHandle,
         signalID: int32,
@@ -5945,7 +5938,6 @@ unsafe extern "C" {
     pub fn DAQmxResetExportedSignalAttribute(taskHandle: TaskHandle, attribute: int32) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***              Scale Configurations              ***/\n/"]
     pub fn DAQmxCreateLinScale(
         name: *const ::std::os::raw::c_char,
         slope: float64,
@@ -6014,7 +6006,6 @@ unsafe extern "C" {
     ) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***             Buffer Configurations              ***/\n/"]
     pub fn DAQmxCfgInputBuffer(taskHandle: TaskHandle, numSampsPerChan: uInt32) -> int32;
 }
 unsafe extern "C" {
@@ -6034,7 +6025,6 @@ unsafe extern "C" {
     pub fn DAQmxResetBufferAttribute(taskHandle: TaskHandle, attribute: int32) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***                Switch Functions                ***/\n/"]
     pub fn DAQmxSwitchCreateScanList(
         scanList: *const ::std::os::raw::c_char,
         taskHandle: *mut TaskHandle,
@@ -6193,7 +6183,6 @@ unsafe extern "C" {
     pub fn DAQmxSendSoftwareTrigger(taskHandle: TaskHandle, triggerID: int32) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***                Signal Routing                  ***/\n/"]
     pub fn DAQmxConnectTerms(
         sourceTerminal: *const ::std::os::raw::c_char,
         destinationTerminal: *const ::std::os::raw::c_char,
@@ -6210,7 +6199,6 @@ unsafe extern "C" {
     pub fn DAQmxTristateOutputTerm(outputTerminal: *const ::std::os::raw::c_char) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***                Device Control                  ***/\n/"]
     pub fn DAQmxResetDevice(deviceName: *const ::std::os::raw::c_char) -> int32;
 }
 unsafe extern "C" {
@@ -6225,7 +6213,6 @@ unsafe extern "C" {
     ) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***              Watchdog Timer                    ***/\n/"]
     pub fn DAQmxCreateWatchdogTimerTask(
         deviceName: *const ::std::os::raw::c_char,
         taskName: *const ::std::os::raw::c_char,
@@ -6297,7 +6284,6 @@ unsafe extern "C" {
     ) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***                 Calibration                    ***/\n/"]
     pub fn DAQmxSelfCal(deviceName: *const ::std::os::raw::c_char) -> int32;
 }
 unsafe extern "C" {
@@ -8078,7 +8064,6 @@ unsafe extern "C" {
     ) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***                     TEDS                       ***/\n/"]
     pub fn DAQmxConfigureTEDS(
         physicalChannel: *const ::std::os::raw::c_char,
         filePath: *const ::std::os::raw::c_char,
@@ -8111,7 +8096,6 @@ unsafe extern "C" {
     ) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***                    ID Pin                      ***/\n/"]
     pub fn DAQmxWriteIDPinMemory(
         deviceName: *const ::std::os::raw::c_char,
         idPinName: *const ::std::os::raw::c_char,
@@ -8131,7 +8115,6 @@ unsafe extern "C" {
     ) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***                  Real-Time                     ***/\n/"]
     pub fn DAQmxWaitForNextSampleClock(
         taskHandle: TaskHandle,
         timeout: float64,
@@ -8156,7 +8139,6 @@ unsafe extern "C" {
     pub fn DAQmxIsReadOrWriteLate(errorCode: int32) -> bool32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***                   Storage                      ***/\n/"]
     pub fn DAQmxSaveTask(
         taskHandle: TaskHandle,
         saveAs: *const ::std::os::raw::c_char,
@@ -8215,7 +8197,6 @@ unsafe extern "C" {
     ) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***              System Configuration              ***/\n/"]
     pub fn DAQmxGetSystemInfoAttribute(
         attribute: int32,
         value: *mut ::std::os::raw::c_void,
@@ -8351,7 +8332,6 @@ unsafe extern "C" {
     pub fn DAQmxUnreserveNetworkDevice(deviceName: *const ::std::os::raw::c_char) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***             cDAQ Sync Connections              ***/\n/"]
     pub fn DAQmxAutoConfigureCDAQSyncConnections(
         chassisDevicesPorts: *const ::std::os::raw::c_char,
         timeout: float64,
@@ -8383,7 +8363,6 @@ unsafe extern "C" {
     pub fn DAQmxRemoveCDAQSyncConnection(portList: *const ::std::os::raw::c_char) -> int32;
 }
 unsafe extern "C" {
-    #[doc = "/\n/***                 Error Handling                 ***/\n/"]
     pub fn DAQmxGetErrorString(
         errorCode: int32,
         errorString: *mut ::std::os::raw::c_char,
@@ -8397,7 +8376,6 @@ unsafe extern "C" {
     ) -> int32;
 }
 unsafe extern "C" {
-    #[doc = " NI-DAQmx Specific Attribute Get/Set/Reset Function Declarations **********"]
     pub fn DAQmxGetBufInputBufSize(taskHandle: TaskHandle, data: *mut uInt32) -> int32;
 }
 unsafe extern "C" {

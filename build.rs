@@ -1,5 +1,6 @@
 // Credit to aimraeva on Github who provided a starting point for this file under the MIT license at https://github.com/amiraeva/nidaqmx-sys/blob/master/build.rs
 
+#[cfg(windows)]
 macro_rules! windows_ni_path {
     () => {
         r"C:\Program Files (x86)\National Instruments\Shared\ExternalCompilerSupport\C\"

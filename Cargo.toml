@@ -1,6 +1,6 @@
 [package]
 name = "ni-daqmx-sys"
-version = "26.2.0"
+version = "26.3.1"
 edition = "2024"
 links = "nidaqmx"
 license = "MIT"
@@ -8,7 +8,7 @@ description = "System bindings for NI DAQmx API"
 keywords = ["ni", "ffi"]
 categories = ["external-ffi-bindings"]
 repository = "https://github.com/WiresmithTech/ni-daqmx-sys"
-website = "https://github.com/WiresmithTech/ni-daqmx-sys"
+homepage = "https://github.com/WiresmithTech/ni-daqmx-sys"
 
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
@@ -16,6 +16,4 @@ website = "https://github.com/WiresmithTech/ni-daqmx-sys"
 [dependencies]
 
 [build-dependencies]
-bindgen = "0.60"
-
-
+bindgen = "0.72"
