@@ -17,3 +17,6 @@ homepage = "https://github.com/WiresmithTech/ni-daqmx-sys"
 
 [build-dependencies]
 bindgen = "0.72"
+
+[dev-dependencies]
+bindgen = "0.72"
